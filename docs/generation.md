@@ -13,9 +13,9 @@
 
 `rules/` 是规则源目录，`clash-classic/` 是可重复生成的输出目录。生成的 YAML 不应直接手工编辑；需要修改规则时，应修改对应的 `.list` 或 `.MANUAL.list` 文件。
 
-## 上游同步
+## 本地策略
 
-`scripts/sync-upstream.py` 根据 `config/upstream-sync.json` 从 `upstream` 远程同步规则和订阅入口。配置中的 `include`、`exclude`、`rules_existing_only` 和 `ini_existing_only` 决定哪些内容可以进入本仓库；手工规则、回家规则以及未启用的专用内网规则会被保留或排除。`.MANUAL.list` 的本地规则会重新合入对应 `.list`；`append_rules` 指定额外合入的规则源，当前用于 SERVER 直连规则。合入只补充尚不存在的规则，重复运行不会反复追加。`force_empty` 会把尚未启用的本地规则源恢复为空占位。同步入口还会应用本地策略，例如把苹果服务的默认选项置于 `🚄 本地直连`。
+`scripts/sync-upstream.py` 不再拉取任何上游仓库（`upstream` 远程与配置项已删除），只按 `config/upstream-sync.json` 应用本地策略。`.MANUAL.list` 的本地规则会重新合入对应 `.list`；`append_rules` 指定额外合入的规则源，当前用于 SERVER 直连规则。合入只补充尚不存在的规则，重复运行不会反复追加。`force_empty` 会把尚未启用的本地规则源恢复为空占位；`strip_rules` 从生成结果里删掉不该发布的条目；`ini_overrides` 覆盖 INI 字段，例如把苹果服务的默认选项置于 `🚄 本地直连`。
 
 推荐的更新顺序是：
 
@@ -23,7 +23,7 @@
 sync-upstream.py -> normalize-rules.py -> convert-list-to-yaml.sh -> validate-rules.py
 ```
 
-GitHub Actions 的 `Rule-Update` 工作流先同步上游，再执行各个外部规则源的下载步骤。下载结束后使用 `sync-upstream.py --local-only` 再次应用本地合入和空占位策略，然后去重、生成 YAML 并校验；源文件、INI 和生成结果通过同一次提交更新。现有转换工作流也可手动用于重新生成。
+GitHub Actions 的 `Rule-Update` 工作流先执行各个外部规则源的下载步骤。下载结束后使用 `sync-upstream.py --local-only` 再次应用本地合入和空占位策略，然后去重、生成 YAML 并校验；源文件、INI 和生成结果通过同一次提交更新。现有转换工作流也可手动用于重新生成。
 
 ## 清单文件
 

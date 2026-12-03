@@ -1,9 +1,4 @@
 {
-  "upstream": {
-    "remote": "upstream",
-    "url": "https://github.com/fortressme/ownmagicrule.git",
-    "ref": "main"
-  },
   "include": [
     "rules/*.list",
     "rules/app/*.list",

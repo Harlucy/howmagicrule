@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  本地规则流水线：拉上游 → 策略改写 → 去重 → 转 Clash Classic → 校验 →（可选）提交推送。
+  本地规则流水线：本地策略 → 去重 → 转 Clash Classic → 校验 →（可选）提交推送。
 
 .DESCRIPTION
   等价于 GitHub Actions 的 Rule-Update + Convert，但不重跑几十个外部下载步骤：
-  规则新鲜度继承上游仓库（上游 CI 每 6 小时提交 rules/*.list）。
+  规则只来自本地 .MANUAL.list 与各 Download 规则源，不再同步任何上游仓库。
   只在本地重建全部 YAML，然后给出改动概览。
 
 .EXAMPLE
@@ -57,16 +57,8 @@ foreach ($required in 'config/upstream-sync.json', 'scripts/sync-upstream.py', '
     if (-not (Test-Path $required)) { throw "缺少文件：$required（先把同步脚本与策略提交进仓库）" }
 }
 
-if ($NoFetch) {
-    Write-Host "跳过 fetch，使用已抓取的 upstream/main。" -ForegroundColor Yellow
-} else {
-    Invoke-Step '拉取上游' 'git fetch --no-tags upstream main' { git fetch --no-tags upstream main }
-}
-$upstreamHead = (git log --oneline -1 refs/remotes/upstream/main 2>$null)
-Write-Host "   上游版本：$upstreamHead" -ForegroundColor DarkGray
-
-Invoke-Step '同步上游并应用本地策略' 'python scripts/sync-upstream.py --no-fetch' {
-    & $python scripts/sync-upstream.py --no-fetch
+Invoke-Step '应用本地规则策略' 'python scripts/sync-upstream.py --local-only' {
+    & $python scripts/sync-upstream.py --local-only
 }
 Invoke-Step '去重规则源' 'python scripts/normalize-rules.py' {
     & $python scripts/normalize-rules.py

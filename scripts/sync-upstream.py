@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize selected files from the upstream rule repository.
+"""Apply the local rule policy (upstream sync is retired).
 
 The sync is intentionally policy-driven: only configured paths are copied,
 manual and local-network files are preserved, and new rule providers are not
@@ -290,7 +290,9 @@ def main() -> int:
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
-    if args.local_only:
+    if args.local_only or "upstream" not in config:
+        if "upstream" not in config and not args.local_only:
+            print("Upstream sync is retired; applying local rule policy only.")
         apply_local_policy(config)
         print("Applied local rule policy without upstream sync.")
         return 0
