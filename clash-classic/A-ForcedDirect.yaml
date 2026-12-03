@@ -1969,3 +1969,6 @@ payload:
  - AND,((IP-CIDR6,2606:4700:57:406a:8fdb:726:3e79:9d05/128,no-resolve),(OR,((DST-PORT,443),(SRC-PORT,443))))
  - AND,((IP-CIDR6,2a05:d014:1984:2e00:a8f2:e3fb:5c2b:5577/128,no-resolve),(OR,((DST-PORT,443),(SRC-PORT,443))))
  - AND,((IP-CIDR6,2a05:d01c:a32:fe00:dffe:4c17:9077:468b/128,no-resolve),(OR,((DST-PORT,443),(SRC-PORT,443))))
+ - DOMAIN,token.lululucy.top
+ - DOMAIN,mail.787896.xyz
+ - DOMAIN,birthday.zmx.787896.xyz
