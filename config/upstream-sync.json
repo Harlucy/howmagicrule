@@ -32,6 +32,7 @@
     "rules/A-ForcedDirect.list": ["rules/A-ForcedDirect.SERVER.list"]
   },
   "strip_rules": [
+    "lychy-salt\\.787896\\.xyz",
     "^PROCESS-NAME,",
     "112700\\.xyz",
     "096899\\.xyz",

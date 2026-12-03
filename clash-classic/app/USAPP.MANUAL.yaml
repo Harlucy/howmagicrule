@@ -19,7 +19,6 @@ payload:
  - DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
  - DOMAIN-SUFFIX,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
  - DOMAIN-SUFFIX,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
- - DOMAIN-SUFFIX,lychy-salt.787896.xyz
  - DOMAIN-SUFFIX,vmvm.io
  - DOMAIN-REGEX,^(?:[A-Za-z0-9-]+\.)*(?:us|[A-Za-z0-9-]+-us)\.(?:[A-Za-z0-9-]+\.)*synology\.com$
  - DOMAIN-SUFFIX,us.c2.synology.com
