@@ -147,7 +147,15 @@ payload:
  - IP-CIDR6,240a:a840::/26,no-resolve
  - IP-CIDR6,240a:a880::/25,no-resolve
  - IP-CIDR6,240a:a900::/24,no-resolve
- - IP-CIDR6,240a:aa00::/23,no-resolve
+ - IP-CIDR6,240a:aa00::/24,no-resolve
+ - IP-CIDR6,240a:ab00::/29,no-resolve
+ - IP-CIDR6,240a:ab08::/30,no-resolve
+ - IP-CIDR6,240a:ab0c::/31,no-resolve
+ - IP-CIDR6,240a:ab0e::/32,no-resolve
+ - IP-CIDR6,240a:ab10::/28,no-resolve
+ - IP-CIDR6,240a:ab20::/27,no-resolve
+ - IP-CIDR6,240a:ab40::/26,no-resolve
+ - IP-CIDR6,240a:ab80::/25,no-resolve
  - IP-CIDR6,240a:ac00::/22,no-resolve
  - IP-CIDR6,240b:e001::/32,no-resolve
  - IP-CIDR6,240b:e002::/31,no-resolve
