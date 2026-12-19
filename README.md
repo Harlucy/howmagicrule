@@ -12,7 +12,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `clash-rule.ini` | 唯一的规则配置（50 组 / 48 ruleset，漏网走「🚄 本地直连」） |
+| `clash-rule.ini` | 唯一的规则配置（50 组 / 50 ruleset，顶部 `GEOSITE,tencent` 直连，漏网走「🚄 本地直连」） |
 
 广告拦截不再走 INI：`clash-rule-ad.ini` 与 `ADDRejectLite` 已下线，改在 DNS 层用 AdGuard Home，
 方案见 `homelab/plans/home-router-pve-plan.md` 的「DNS 分层」一节。
