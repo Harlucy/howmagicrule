@@ -532,15 +532,3 @@ experimental:
   quic-go-disable-gso: true # 禁用 QUIC 协议中的 GSO (Generic Segmentation Offload) 功能
   quic-go-disable-ecn: true #禁用ECN
   dialer-ip4p-convert: false # 启用IP4P地址转换
-
-proxies:
-  - name: DIRECT-V4PRE
-    type: direct
-    ip-version: ipv4-prefer
-    udp: true
-    udp-over-tcp: true
-  - name: DIRECT-V6PRE
-    type: direct
-    ip-version: ipv6-prefer
-    udp: true
-    udp-over-tcp: true
